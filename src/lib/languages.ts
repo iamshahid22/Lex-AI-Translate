@@ -1,7 +1,21 @@
 import { Language } from '@/types';
 
+// ============================================================
+// Language list — ISO 639-1 codes
+// ============================================================
+// Only includes languages reliably supported by BOTH:
+//   1. Google Translate (unofficial gtx endpoint)
+//   2. MyMemory Translation API (fallback)
+//
+// The 'auto' entry is a UI-only sentinel — it is NEVER passed
+// directly to any translation API.  The translate service
+// resolves it to a real code via detectLanguage() first.
+// ============================================================
+
 export const LANGUAGES: Language[] = [
   { code: 'auto', name: 'Detect Language' },
+
+  // — Tier 1: Major world languages (best API support) —
   { code: 'en', name: 'English' },
   { code: 'es', name: 'Spanish' },
   { code: 'fr', name: 'French' },
@@ -14,6 +28,8 @@ export const LANGUAGES: Language[] = [
   { code: 'zh', name: 'Chinese' },
   { code: 'ar', name: 'Arabic' },
   { code: 'hi', name: 'Hindi' },
+
+  // — Tier 2: European & Asian languages —
   { code: 'tr', name: 'Turkish' },
   { code: 'pl', name: 'Polish' },
   { code: 'nl', name: 'Dutch' },
@@ -41,6 +57,8 @@ export const LANGUAGES: Language[] = [
   { code: 'sl', name: 'Slovenian' },
   { code: 'et', name: 'Estonian' },
   { code: 'lv', name: 'Latvian' },
+
+  // — Tier 3: Additional supported languages —
   { code: 'sq', name: 'Albanian' },
   { code: 'mk', name: 'Macedonian' },
   { code: 'ga', name: 'Irish' },
@@ -60,12 +78,7 @@ export const LANGUAGES: Language[] = [
   { code: 'pa', name: 'Punjabi' },
   { code: 'ur', name: 'Urdu' },
   { code: 'ne', name: 'Nepali' },
-  { code: 'si', name: 'Sinhala' },
-  { code: 'my', name: 'Myanmar' },
-  { code: 'km', name: 'Khmer' },
-  { code: 'lo', name: 'Lao' },
   { code: 'ka', name: 'Georgian' },
-  { code: 'am', name: 'Amharic' },
   { code: 'az', name: 'Azerbaijani' },
   { code: 'be', name: 'Belarusian' },
   { code: 'bs', name: 'Bosnian' },
@@ -73,17 +86,23 @@ export const LANGUAGES: Language[] = [
   { code: 'eo', name: 'Esperanto' },
   { code: 'eu', name: 'Basque' },
   { code: 'hy', name: 'Armenian' },
-  { code: 'mn', name: 'Mongolian' },
-  { code: 'uz', name: 'Uzbek' },
-  { code: 'kk', name: 'Kazakh' },
-  { code: 'ky', name: 'Kyrgyz' },
-  { code: 'tg', name: 'Tajik' },
 ];
 
+/**
+ * Source languages include the 'auto' (Detect Language) option.
+ */
 export const SOURCE_LANGUAGES = LANGUAGES;
-export const TARGET_LANGUAGES = LANGUAGES.filter(l => l.code !== 'auto');
 
+/**
+ * Target languages exclude 'auto' — you must pick a real language to translate into.
+ */
+export const TARGET_LANGUAGES = LANGUAGES.filter((l) => l.code !== 'auto');
+
+/**
+ * Look up the human-readable name for a language code.
+ * Returns the code itself if no match is found.
+ */
 export function getLanguageName(code: string): string {
-  const lang = LANGUAGES.find(l => l.code === code);
+  const lang = LANGUAGES.find((l) => l.code === code);
   return lang?.name || code;
 }
